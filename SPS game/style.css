@@ -1,0 +1,48 @@
+   *{
+        padding: 0;
+        margin: 0;
+    }
+    .container{
+    justify-content:space-around;    
+    display: flex;
+    background-color: #17153B;
+     border: 2px solid #000000; /* Cyan border */
+    padding: 20px;
+    height: 100vh;
+    width: 100vw;
+
+    }
+    .box1{
+    background-color: #ef0505;
+    border: 2px solid black;
+    width: 500px;
+    height: 470px;     
+    }
+    .box2{
+        background-color: blue;
+    border: 2px solid black;
+    width: 500px;
+    height: 470px;
+    }
+    h1{
+        background-color: #17153B;
+        border: 2px solid #17153B;
+        color: white;
+        justify-content: center;
+        text-align: center;
+    }
+    button{
+        margin: 12px;
+        color: white;
+        background-color: black;
+        border: 2px solid black;
+        border-radius: 13px;
+        height: 34px;
+        width: 75px;
+    }
+    button:hover{
+        background-color: darkturquoise;
+    }
+    .score{
+        color: white;
+    }

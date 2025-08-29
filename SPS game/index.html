@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPS Game</title>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background-color: #0f0f2d;
+      color: white;
+    }
+    h1 {
+      background-color: #17153B;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+    .container {
+        align-content: center;
+      justify-content: space-around;
+      display: flex;
+      background-color: #17153B;
+      padding: 20px;
+      height: calc(100vh - 70px);
+      width: 100vw;
+      align-items: center;
+    }
+    .box1, .box2 {
+      
+      border-radius: 15px;
+      width: 400px;
+      height: 450px;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+    }
+    .box2 {
+      background: linear-gradient(135deg, #4d79ff, #001a99);
+    }
+    .box1 {
+      background: linear-gradient(135deg, #ff4d4d, #990000);
+    }
+    button {
+      border: none;
+      border-radius: 23px;
+      height: 40px;
+      width: 100px;
+      margin: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: aqua;
+      transform: scale(1.05);
+    }
+    .score {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+    video {
+      display: none;
+      width: 180px;
+      margin-top: 15px;
+      border-radius: 10px;
+    }
+    .result {
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 20px;
+      padding: 15px;
+    }
+    
+    
+  </style>
+</head>
+<body>
+  <h1>Stone-Paper-Scissor</h1>
+  <div class="container">
+ 
+    <div class="box1">
+      <h2>You</h2>
+      <button onclick="playerChoice('scissor')">Scissor</button>
+      <button onclick="playerChoice('stone')">Stone</button>
+      <button onclick="playerChoice('paper')">Paper</button>
+      
+      <video id="scissor1" src="assests/Scissor.mp4" loop></video>
+      <video id="stone1" src="assests/Stone.mp4" loop></video>
+      <video id="paper1" src="assests/Paper.mp4"loop></video>
+
+      <div class="score">Score: <span id="score1">0</span></div>
+    </div>
+
+ 
+    <div class="box2">
+      <h2>Computer</h2>
+      
+      <video id="scissor2" src="assests/Scissor.mp4"loop></video>
+      <video id="stone2" src="assests/Stone.mp4" loop></video>
+      <video id="paper2" src="assests/Paper.mp4"loop></video>
+
+      <div class="score">Score: <span id="score2">0</span></div>
+    </div>
+  </div>
+
+
+  <div id="result" class="result">Choose your move 👊</div>
+
+  <script>
+    let playerScore = 0;
+    let computerScore = 0;
+
+    function playerChoice(choice) {
+      // show player's video
+      showVideo(choice + "1");
+
+      // computer random choice
+      let choices = ["scissor", "stone", "paper"];
+      let compChoice = choices[Math.floor(Math.random() * 3)];
+      showVideo(compChoice + "2");
+
+      // check winner
+      checkWinner(choice, compChoice);
+    }
+
+    function showVideo(videoId) {
+      let video = document.getElementById(videoId);
+
+      // find parent box and show the video
+      let box = video.closest("div");
+      let videos = box.querySelectorAll("video");
+
+      
+      videos.forEach(v => {
+        v.pause();
+        v.currentTime = 0;
+        v.style.display = "none";
+      });
+
+      video.style.display = "block";
+      video.play();
+    }
+
+    function checkWinner(player, comp) {
+      let resultText = document.getElementById("result");
+
+      if (player === comp) {
+        resultText.innerHTML = "😐 It's a Draw!";
+        resultText.className = "result draw";
+        return;
+      }
+
+      if (
+        (player === "stone" && comp === "scissor") ||
+        (player === "paper" && comp === "stone") ||
+        (player === "scissor" && comp === "paper")
+      ) {
+        playerScore++;
+        document.getElementById("score1").innerText = playerScore;
+        resultText.innerHTML = "🎉 You Win!";
+        resultText.className = "result win";
+      } else {
+        computerScore++;
+        document.getElementById("score2").innerText = computerScore;
+        resultText.innerHTML = "💻 Computer Wins!";
+        resultText.className = "result lose";
+      }
+    }
+  </script>
+</body>
+</html>
