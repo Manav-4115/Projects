@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator Game</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&family=Bitcount+Prop+Single:wght@100..900&display=swap');
+
+    :root {
+      --font-family: 'Bitcount Grid Double', 'Bitcount Prop Single', sans-serif;
+    }
+
+    body::before{
+      background-image: url("data:image/jpeg;base64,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");
+       content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-image: url("data:image/jpeg;base64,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");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    filter: blur(8px);
+    z-index: -1;
+}
+    
+    body {
+      
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: hsla(213, 100%, 35%, 0.445);
+}
+
+    #container {
+      background-color: #021751;
+      width: 50%;
+      height: auto;
+      border: 2px solid black;
+      margin: 100px auto;
+      border-radius: 23px;
+      padding: 30px;
+      box-sizing: border-box;
+    }
+
+    #container h1 {
+      text-align: center;
+      box-shadow: 2px 2px 10px #fcfdff;
+      border-radius: 19px;
+      background-color: #2e4482;
+      border: 2px solid black;
+      padding: 10px;
+      color: white;
+      width: fit-content;
+      margin: 0 auto 30px;
+    }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: 2px solid black;
+      display: block;
+      margin: 0 auto 20px;
+      box-sizing: border-box;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+   button{
+    box-shadow: 2px 2px 10px white;
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    border: none;
+    background-color:#2e4482;
+    color: white;
+    font-size: 3rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover{
+    background-color: hsl(0, 0%, 40%);
+}
+button:active{
+    background-color: hsl(0, 0%, 50%);
+}
+.operator-btn{
+    background-color: hsl(35, 100%, 55%);
+}
+.operator-btn:hover{
+    background-color: hsl(35, 100%, 65%);
+}
+.operator-btn:active{
+    background-color: hsl(35, 100%, 75%);
+}
+#display{
+    width: 100%;
+    padding: 20px;
+    font-size: 5rem;
+    text-align: left;
+    border: none;
+    background-color: hsl(0, 0%, 20%);
+    color: white;
+    background-color: black;
+    box-shadow: 2px 2px 10px white;
+}
+#keys{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 25px;
+}
+  </style>
+</head>
+<body>
+
+  <div id="container">
+    <h1>Calculator</h1>
+    <input id="display" readonly>
+    <div id="keys">
+      <button onclick="cleardisplay()">C</button>
+      <button onclick="appendto('/')">➗</button>
+      <button onclick="appendto('*')">❌</button>
+      <button onclick="appendto('-')">➖</button>
+      <button onclick="appendto('7')">7</button>
+      <button onclick="appendto('8')">8</button>
+      <button onclick="appendto('9')">9</button>
+      <button onclick="appendto('+')">➕</button>
+      <button onclick="appendto('4')">4</button>
+      <button onclick="appendto('5')">5</button>
+      <button onclick="appendto('6')">6</button>
+      <button onclick="appendto('1')">1</button>
+      <button onclick="appendto('2')">2</button>
+      <button onclick="appendto('3')">3</button>
+      <button onclick="calculate()">=</button>
+     <button onclick="appendto('0')">0</button>
+    </div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
